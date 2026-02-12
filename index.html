@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хто завгодно, тільки не я — Галина Крук</title>
+
+<style>
+:root{
+    --green:#2e7d32;
+    --light:#f4f6f8;
+    --text:#333;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:var(--light);
+    color:var(--text);
+    line-height:1.6;
+}
+
+header{
+    background:linear-gradient(135deg,#2e7d32,#1b5e20);
+    color:#fff;
+    padding:5px 5px;
+    text-align:center;
+}
+
+main{
+    max-width:1300px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.08);
+    padding:30px;
+    margin-bottom:40px;
+}
+
+.product{
+    display:grid;
+    grid-template-columns:320px 1fr 450px;
+    gap:40px;
+    align-items:start;
+}
+
+.product img{
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.price{
+    font-size:26px;
+    font-weight:600;
+    color:var(--green);
+    margin:20px 0;
+}
+
+button{
+    background:var(--green);
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+button:hover{
+    background:#1b5e20;
+    transform:translateY(-2px);
+}
+
+.section-title{
+    font-size:22px;
+    margin-bottom:15px;
+    border-left:4px solid var(--green);
+    padding-left:10px;
+}
+
+ul{ padding-left:20px; }
+
+.categories{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.category-tag{
+    background:#e8f5e9;
+    color:var(--green);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:500;
+}
+
+#canvas-container{
+    display:flex;
+    justify-content:center;
+}
+
+#canvas{
+    background:#fafafa;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#e0e0e0;
+    font-size:14px;
+    margin-top:40px;
+}
+
+/* Адаптивність */
+@media (max-width:1100px){
+    .product{
+        grid-template-columns:320px 1fr;
+    }
+    #canvas-container{
+        grid-column:1/-1;
+        margin-top:30px;
+    }
+}
+
+@media (max-width:700px){
+    .product{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Хто завгодно, тільки не я</h1>
+    <p>Галина Крук · Валерія Печеник</p>
+</header>
+
+<main>
+
+<div class="card">
+<div class="product">
+
+<img src="https://i.book.ua/media/catalog/product/2/4/2408-9789669820112-main_1.jpg" alt="Обкладинка книги">
+
+<div>
+<h2>Про книгу</h2>
+<p>
+У цій збірці оповідань Галина Крук воєдино сплетені ніжні, інтимні, а часом і моторошні переживання. 
+Герої книжки десь бродять поміж нас, однак лиш на цих сторінках ми зможемо прочитати їхні думки. 
+Тут і карантинні хроніки зі справжніми тривогами і розрадами. 
+І відчуття втрати, коли замість людини залишається лише стара фотокартка. 
+І телефонні розмови, які все ніяк не можуть відбутися…
+Спокусливі, емоційні, близькі — історії зіткані з почуттів. 
+І, попри назву, вони про нас. Саме про нас.
+</p>
+
+<div class="price">275 грн</div>
+<button>Купити</button>
+</div>
+
+<div id="canvas-container">
+<canvas id="canvas" width="450" height="450"></canvas>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<div class="section-title">Характеристики</div>
+<ul>
+<li>Палітурка: Тверда</li>
+<li>Мова: Українська</li>
+<li>Кількість сторінок: 192</li>
+<li>Видавництво: Vivat</li>
+<li>ISBN: 9789669820112</li>
+<li>Рік видання: 2021</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="section-title">Категорії</div>
+<div class="categories">
+    <div class="category-tag">Художня література</div>
+    <div class="category-tag">Українська література</div>
+    <div class="category-tag">Сучасна українська проза</div>
+</div>
+</div>
+
+</main>
+
+<footer>
+© 2026 Книжковий магазин
+</footer>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+const tetraVertices = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+const labels = ["Інтелектуальність","Емоційність","Зрозумілість","Естетичність"];
+const tetraEdges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const edgeColors = ["red","green","blue","yellow","magenta","cyan"];
+
+let R_scene = identity3();
+let point = [0,0,0];
+let draggingLeft=false, draggingRight=false, lastMouse=null;
+
+canvas.addEventListener("mousedown", e=>{
+    if(e.button===0) draggingLeft=true;
+    if(e.button===2) draggingRight=true;
+    lastMouse=[e.offsetX,e.offsetY];
+});
+canvas.addEventListener("mouseup", e=>{
+    if(e.button===0) draggingLeft=false;
+    if(e.button===2) draggingRight=false;
+});
+canvas.addEventListener("mousemove", e=>{
+    const [x,y]=[e.offsetX,e.offsetY];
+    if(!lastMouse) lastMouse=[x,y];
+    const dx=x-lastMouse[0], dy=y-lastMouse[1];
+
+    if(draggingLeft){
+        const angleX = dy*0.005;
+        const angleY = dx*0.005;
+        const Rx = rotationX(angleX);
+        const Ry = rotationY(angleY);
+        R_scene = multiply3(Ry,Rx,R_scene);
+    }
+
+    if(draggingRight){
+        const screenRight=[1,0,0];
+        const screenUp=[0,1,0];
+        const worldRight=transformVec(transpose3(R_scene),screenRight);
+        const worldUp=transformVec(transpose3(R_scene),screenUp);
+
+        const delta=[worldRight[0]*dx*0.01+worldUp[0]*-dy*0.01,
+                     worldRight[1]*dx*0.01+worldUp[1]*-dy*0.01,
+                     worldRight[2]*dx*0.01+worldUp[2]*-dy*0.01];
+        const candidate=[point[0]+delta[0], point[1]+delta[1], point[2]+delta[2]];
+        if(pointInTetrahedron(candidate,tetraVertices)) point=candidate;
+    }
+
+    lastMouse=[x,y];
+});
+
+canvas.addEventListener("wheel", e=>{
+    e.preventDefault();
+    const screenNormal=[0,0,1];
+    const worldNormal=transformVec(transpose3(R_scene),screenNormal);
+    const scale = e.deltaY<0 ? 0.15 : -0.15;
+    const delta=[worldNormal[0]*scale, worldNormal[1]*scale, worldNormal[2]*scale];
+    const candidate=[point[0]+delta[0], point[1]+delta[1], point[2]+delta[2]];
+    if(pointInTetrahedron(candidate,tetraVertices)) point=candidate;
+});
+
+function identity3(){ return [[1,0,0],[0,1,0],[0,0,1]]; }
+function rotationX(a){ const c=Math.cos(a), s=Math.sin(a); return [[1,0,0],[0,c,-s],[0,s,c]]; }
+function rotationY(a){ const c=Math.cos(a), s=Math.sin(a); return [[c,0,s],[0,1,0],[-s,0,c]]; }
+function multiply3(...matrices){ let R=matrices.pop(); while(matrices.length){ const A=matrices.pop(); let result=[[0,0,0],[0,0,0],[0,0,0]]; for(let i=0;i<3;i++){ for(let j=0;j<3;j++){ result[i][j]=A[i][0]*R[0][j]+A[i][1]*R[1][j]+A[i][2]*R[2][j]; } } R=result; } return R; }
+function transformVec(R,v){ return [R[0][0]*v[0]+R[0][1]*v[1]+R[0][2]*v[2], R[1][0]*v[0]+R[1][1]*v[1]+R[1][2]*v[2], R[2][0]*v[0]+R[2][1]*v[1]+R[2][2]*v[2]]; }
+function transpose3(M){ return [[M[0][0],M[1][0],M[2][0]],[M[0][1],M[1][1],M[2][1]],[M[0][2],M[1][2],M[2][2]]]; }
+
+const faces=[[0,1,2,3],[0,1,3,2],[0,2,3,1],[1,2,3,0]];
+
+function pointInTetrahedron(p,v){
+    for(let [i,j,k,opp] of faces){
+        const a=v[i], b=v[j], c=v[k], o=v[opp];
+        const n=cross(sub(b,a),sub(c,a));
+        const ref=dot(n,sub(o,a));
+        const test=dot(n,sub(p,a));
+        if(ref*test<0) return false;
+    }
+    return true;
+}
+function sub(a,b){ return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]; }
+function dot(a,b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+function cross(a,b){ return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; }
+function project(v){ return [WIDTH/2+v[0]*120, HEIGHT/2-v[1]*120]; }
+
+function render(){
+    ctx.fillStyle="#ffffff"; // світлий фон
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+    const rotated = tetraVertices.map(v => transformVec(R_scene,v));
+
+    tetraEdges.forEach((e,i)=>{
+        ctx.strokeStyle=edgeColors[i%edgeColors.length];
+        ctx.beginPath();
+        const p1 = project(rotated[e[0]]);
+        const p2 = project(rotated[e[1]]);
+        ctx.moveTo(...p1);
+        ctx.lineTo(...p2);
+        ctx.stroke();
+    });
+
+    rotated.forEach((v,i)=>{
+        const [x,y] = project(v);
+        ctx.fillStyle="black"; // чорні підписи
+        ctx.fillText(labels[i], x+6, y+6);
+    });
+
+    const p_screen = transformVec(R_scene, point);
+    let radius = 7*(1-0.25*(-p_screen[2]));
+    radius = Math.max(2, Math.min(12, radius));
+    const [px, py] = project(p_screen);
+    ctx.fillStyle="rgb(255,220,80)";
+    ctx.beginPath();
+    ctx.arc(px, py, radius, 0, 2*Math.PI);
+    ctx.fill();
+
+    requestAnimationFrame(render);
+}
+
+render();
+canvas.oncontextmenu=e=>e.preventDefault();
+</script>
+
+</body>
+</html>
